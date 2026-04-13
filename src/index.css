@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+:root {
+  --bg-space: #0d0b12;
+  --star-glow: #f8e9a1;
+  --kirby-pink: #ffb7b2;
+  --kirby-pink-hover: #ffc9c6;
+  --text-main: #e2e8f0;
+  --text-dim: #94a3b8;
+  --glass-bg: rgba(255, 183, 178, 0.05);
+  --glass-border: rgba(255, 183, 178, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* Space Background Animation */
+.space-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background-image:
+    radial-gradient(1px 1px at 2%   4%,  #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 6%   11%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 10%  3%,  #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 14%  17%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 18%  7%,  #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 22%  13%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 26%  5%,  #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 30%  19%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 34%  9%,  #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 38%  2%,  #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 42%  15%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 46%  8%,  #86efac 100%, transparent),
+    radial-gradient(1px 1px at 50%  18%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 54%  4%,  #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 58%  12%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 62%  7%,  #86efac 100%, transparent),
+    radial-gradient(1px 1px at 66%  16%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 70%  3%,  #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 74%  10%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 78%  19%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 82%  6%,  #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 86%  14%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 90%  2%,  #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 94%  11%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 98%  8%,  #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 1%   26%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 5%   32%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 9%   24%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 13%  38%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 17%  28%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 21%  35%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 25%  22%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 29%  40%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 33%  30%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 37%  23%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 41%  37%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 45%  27%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 49%  33%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 53%  21%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 57%  39%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 61%  25%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 65%  34%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 69%  22%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 73%  38%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 77%  29%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 81%  24%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 85%  36%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 89%  21%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 93%  31%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 97%  27%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 3%   48%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 7%   55%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 11%  44%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 15%  58%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 19%  50%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 23%  42%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 27%  56%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 31%  47%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 35%  53%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 39%  43%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 43%  59%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 47%  46%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 51%  52%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 55%  41%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 59%  57%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 63%  44%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 67%  54%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 71%  48%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 75%  43%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 79%  58%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 83%  51%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 87%  45%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 91%  55%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 95%  49%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 99%  42%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 2%   68%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 6%   74%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 10%  63%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 14%  78%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 18%  69%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 22%  62%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 26%  75%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 30%  66%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 34%  71%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 38%  64%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 42%  79%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 46%  67%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 50%  73%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 54%  61%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 58%  76%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 62%  65%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 66%  72%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 70%  60%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 74%  77%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 78%  68%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 82%  63%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 86%  74%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 90%  70%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 94%  62%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 98%  78%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 4%   87%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 8%   93%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 12%  83%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 16%  96%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 20%  88%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 24%  82%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 28%  94%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 32%  85%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 36%  91%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 40%  84%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 44%  97%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 48%  89%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 52%  81%, #f8e9a1 100%, transparent),
+    radial-gradient(2px 2px at 56%  95%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 60%  86%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 64%  92%, #86efac 100%, transparent),
+    radial-gradient(2px 2px at 68%  83%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 72%  98%, #a1c4fd 100%, transparent),
+    radial-gradient(1px 1px at 76%  90%, #cbd5e1 100%, transparent),
+    radial-gradient(2px 2px at 80%  87%, #86efac 100%, transparent),
+    radial-gradient(1px 1px at 84%  93%, #f8e9a1 100%, transparent),
+    radial-gradient(1px 1px at 88%  81%, #a1c4fd 100%, transparent),
+    radial-gradient(2px 2px at 92%  96%, #cbd5e1 100%, transparent),
+    radial-gradient(1px 1px at 96%  88%, #86efac 100%, transparent);
+  background-size: 100% 100%;
+}
+
+/* Yellow 4-pointed stars */
+.space-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23f8e9a1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position:
+    5% 12%, 22% 7%, 38% 28%, 55% 5%, 72% 18%,
+    88% 33%, 15% 52%, 45% 65%, 68% 48%, 82% 72%,
+    30% 85%, 92% 88%;
+  background-size:
+    10px 10px, 7px 7px, 12px 12px, 8px 8px, 6px 6px,
+    11px 11px, 9px 9px, 7px 7px, 13px 13px, 8px 8px,
+    10px 10px, 6px 6px;
+  opacity: 0.75;
+}
+
+/* Purple 4-pointed stars */
+.space-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.2 3.8L10 5L6.2 6.2L5 10L3.8 6.2L0 5L3.8 3.8Z' fill='%23c084fc'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position:
+    14% 22%, 33% 42%, 60% 14%, 78% 8%, 95% 40%,
+    10% 75%, 48% 82%, 62% 58%, 25% 95%, 80% 90%,
+    42% 48%, 90% 62%;
+  background-size:
+    9px 9px, 12px 12px, 7px 7px, 11px 11px, 8px 8px,
+    10px 10px, 6px 6px, 13px 13px, 8px 8px, 10px 10px,
+    7px 7px, 11px 11px;
+  opacity: 0.65;
+}
+
+/* Scrollbar for modal content */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 183, 178, 0.4);
+}
