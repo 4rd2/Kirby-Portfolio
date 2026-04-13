@@ -74,6 +74,10 @@ function App() {
   const particlesRef = useRef([]);
 
   useEffect(() => {
+    if (hasStarted) playTrack('title');
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e) => keysRef.current.add(e.key.toLowerCase());
     const onKeyUp = (e) => keysRef.current.delete(e.key.toLowerCase());
 
