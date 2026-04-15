@@ -2,24 +2,27 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { playTrack } from '../audio';
 
-const PageShell = ({ title, children, theme = {}, track, bgLayer }) => {
+const DEFAULT_GRID_STYLE = {
+  top: '80px',
+  left: '32px',
+  right: '32px',
+  bottom: '48px',
+};
+
+const PageShell = ({ title, children, theme = {}, track, bgLayer, gridStyle }) => {
   const navigate = useNavigate();
   const [flash, setFlash] = useState(true);
 
   const {
     bg = '#0d0b12',
-    accent = '#ffb7b2',
     titleColor = '#ffffff',
-    barGradient = 'linear-gradient(to right, #ffb7b2, #f8e9a1, #a1c4fd)',
-    cardBg = 'rgba(0,0,0,0.2)',
-    cardBorder = 'rgba(255,255,255,0.1)',
     escColor = 'rgba(255,255,255,0.3)',
     overlay,
   } = theme;
 
   useEffect(() => {
     playTrack(track);
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = 'hidden';
     const t = setTimeout(() => setFlash(false), 50);
     return () => {
       clearTimeout(t);
@@ -38,22 +41,15 @@ const PageShell = ({ title, children, theme = {}, track, bgLayer }) => {
     return () => window.removeEventListener('keydown', handleKey);
   }, [navigate]);
 
-  const goBack = () => {
-    setFlash(true);
-    setTimeout(() => navigate('/'), 400);
-  };
-
   return (
     <div
-      className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden"
-      style={{ background: bg, minHeight: '100vh' }}
+      className="w-screen h-screen relative overflow-hidden"
+      style={{ background: bg }}
     >
-      {/* Optional atmospheric overlay */}
       {overlay && (
         <div className="fixed inset-0 pointer-events-none" style={overlay} />
       )}
 
-      {/* Background layer — rendered outside the card so backdrop-filter doesn't trap fixed children */}
       {bgLayer}
 
       {/* White flash overlay */}
@@ -62,46 +58,29 @@ const PageShell = ({ title, children, theme = {}, track, bgLayer }) => {
         style={{ background: 'white', opacity: flash ? 1 : 0, transition: 'opacity 350ms ease' }}
       />
 
+      {/* Title */}
+      <div className="absolute top-6 left-8 z-10">
+        <h2
+          className="text-2xl font-bold uppercase tracking-widest m-0"
+          style={{ color: titleColor }}
+        >
+          {title}
+        </h2>
+      </div>
+
+      {/* Grid content — position and size controlled per page via gridStyle */}
       <div
-        className="relative w-full max-w-2xl flex flex-col overflow-hidden rounded-2xl z-10"
+        className="absolute z-10 overflow-auto"
         style={{
-          border: `1px solid ${accent}33`,
-          background: cardBg,
-          boxShadow: `0 0 50px ${accent}26`,
-          backdropFilter: 'blur(8px)',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(20, 1fr)',
+          gridTemplateRows: 'repeat(20, 1fr)',
+          gap: '4px',
+          ...DEFAULT_GRID_STYLE,
+          ...gridStyle,
         }}
       >
-        <div
-          className="absolute top-0 left-0 right-0 h-1"
-          style={{ background: barGradient }}
-        />
-
-        <div
-          className="flex items-center justify-between p-5 mt-2"
-          style={{ borderBottom: `1px solid ${cardBorder}` }}
-        >
-          <h2
-            className="text-2xl font-bold uppercase tracking-widest m-0"
-            style={{ color: titleColor }}
-          >
-            {title}
-          </h2>
-          <button
-            onClick={goBack}
-            className="flex items-center justify-center w-8 h-8 rounded-full border-none cursor-pointer transition-colors"
-            style={{ background: 'transparent', color: `${accent}99` }}
-            onMouseEnter={e => e.currentTarget.style.color = accent}
-            onMouseLeave={e => e.currentTarget.style.color = `${accent}99`}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <div className="p-6 overflow-y-auto">
-          {children}
-        </div>
+        {children}
       </div>
 
       <div

@@ -43,6 +43,8 @@ function App() {
   const [flash, setFlash] = useState(false);
   const [flyTarget, setFlyTarget] = useState(null); // { x, y } top-left of Kirby div at destination
   const flyingRef = useRef(false);
+  const [activeSection, setActiveSection] = useState(null);
+  const activeSectionRef = useRef(null);
 
   const handlePlanetNavigate = (section) => {
     if (flyingRef.current) return;
@@ -78,7 +80,12 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const onKeyDown = (e) => keysRef.current.add(e.key.toLowerCase());
+    const onKeyDown = (e) => {
+      keysRef.current.add(e.key.toLowerCase());
+      if (e.key === 'Enter' && activeSectionRef.current) {
+        handlePlanetNavigate(activeSectionRef.current);
+      }
+    };
     const onKeyUp = (e) => keysRef.current.delete(e.key.toLowerCase());
 
     window.addEventListener('keydown', onKeyDown);
@@ -113,6 +120,22 @@ function App() {
 
       velRef.current = { vx, vy };
       posRef.current = { x, y };
+
+      // Detect which planet Kirby is overlapping
+      const kirbyX = x + PLANET_SIZE / 2;
+      const kirbyY = y + PLANET_SIZE / 2;
+      let found = null;
+      for (const planet of PLANETS) {
+        const rad = (planet.angle * Math.PI) / 180;
+        const px = window.innerWidth  / 2 + Math.round(Math.cos(rad) * RADIUS);
+        const py = window.innerHeight / 2 + Math.round(Math.sin(rad) * RADIUS);
+        const dist = Math.sqrt((kirbyX - px) ** 2 + (kirbyY - py) ** 2);
+        if (dist < PLANET_SIZE * 0.75) { found = planet.section; break; }
+      }
+      if (found !== activeSectionRef.current) {
+        activeSectionRef.current = found;
+        setActiveSection(found);
+      }
 
       const speed = Math.sqrt(vx * vx + vy * vy);
       let newParticles = particlesRef.current
@@ -172,7 +195,7 @@ function App() {
       {/* Planets in a circle around the center */}
       {PLANETS.map(({ section, angle, img }) => (
         <div key={section} style={planetStyle(angle)}>
-          <Planet section={section} img={img} onNavigate={handlePlanetNavigate} />
+          <Planet section={section} img={img} onNavigate={handlePlanetNavigate} kirbyActive={activeSection === section} />
         </div>
       ))}
 

@@ -8,8 +8,9 @@ const LABELS = {
   contacts:   'Contacts',
 };
 
-const Planet = ({ section, img, onNavigate }) => {
+const Planet = ({ section, img, onNavigate, kirbyActive = false }) => {
   const [hovered, setHovered] = useState(false);
+  const active = hovered || kirbyActive;
 
   return (
     <div
@@ -22,9 +23,9 @@ const Planet = ({ section, img, onNavigate }) => {
         src={img ?? placeholderImg}
         alt={section}
         className="w-full h-full object-contain transition-transform duration-200"
-        style={{ transform: hovered ? 'scale(1.15)' : 'scale(1)' }}
+        style={{ transform: active ? 'scale(1.15)' : 'scale(1)' }}
       />
-      {hovered && (
+      {active && (
         <div
           className="absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-2 rounded-2xl pointer-events-none"
           style={{
