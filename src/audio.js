@@ -31,11 +31,3 @@ export function playTrack(key) {
   audio.play();
   current = audio;
 }
-
-export function stopMusic() {
-  if (current) {
-    current.pause();
-    current.currentTime = 0;
-    current = null;
-  }
-}
