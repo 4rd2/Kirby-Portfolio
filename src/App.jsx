@@ -20,6 +20,7 @@ const PLANET_SIZE = 96;
 
 let nextParticleId = 0;
 let hasStarted = false;
+let lastSection = null;
 
 const PLANETS = [
   { section: 'about', angle: -90, img: starImg },
@@ -59,6 +60,7 @@ function App() {
     setTimeout(() => {
       setFlash(true);
       setTimeout(() => {
+        lastSection = section;
         navigate(`/${section}`);
         setFlash(false);
         setFlyTarget(null);
@@ -66,7 +68,17 @@ function App() {
       }, 400);
     }, 650);
   };
-  const startPos = { x: window.innerWidth / 2 - PLANET_SIZE / 2, y: window.innerHeight / 2 - PLANET_SIZE / 2 };
+  const startPos = (() => {
+    if (lastSection) {
+      const planet = PLANETS.find(p => p.section === lastSection);
+      const rad = (planet.angle * Math.PI) / 180;
+      return {
+        x: window.innerWidth  / 2 + Math.round(Math.cos(rad) * RADIUS) - PLANET_SIZE / 2,
+        y: window.innerHeight / 2 + Math.round(Math.sin(rad) * RADIUS) - PLANET_SIZE / 2,
+      };
+    }
+    return { x: window.innerWidth / 2 - PLANET_SIZE / 2, y: window.innerHeight / 2 - PLANET_SIZE / 2 };
+  })();
   const [pos, setPos] = useState(startPos);
   const [particles, setParticles] = useState([]);
   const keysRef = useRef(new Set());
